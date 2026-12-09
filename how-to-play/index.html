@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>How to Play Hex 2048 – Rules, Controls and Tips</title>
+  <meta name="description" content="Learn how to play hex 2048 on the 19-position hexagonal board: the six directions, keyboard and swipe controls, how merging and scoring work, and the habits that keep a run alive.">
+  <link rel="canonical" href="https://2048hex.com/how-to-play/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Play Hex 2048 – Rules, Controls and Tips">
+  <meta property="og:description" content="Six directions, eighteen playable positions, one goal: reach 2048. Full rules, controls and tips for the hex version of 2048.">
+  <meta property="og:url" content="https://2048hex.com/how-to-play/">
+  <meta property="og:site_name" content="Merge 2048 Hex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link href="/style/main.css" rel="stylesheet" type="text/css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Merge 2048 Hex", "item": "https://2048hex.com/" },
+      { "@type": "ListItem", "position": 2, "name": "How to Play Hex 2048", "item": "https://2048hex.com/how-to-play/" }
+    ]
+  }
+  </script>
+  <style>
+    .page { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    .page h1 { font-size: 40px; line-height: 1.25; margin: 0 0 16px; }
+    .page h2 { font-size: 26px; margin: 36px 0 12px; }
+    .page h3 { font-size: 19px; margin: 22px 0 6px; }
+    .page p, .page li { line-height: 1.7; }
+    .page ul, .page ol { padding-left: 22px; }
+    .page table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 16px; }
+    .page th, .page td { border: 1px solid #d8d4d0; padding: 8px 10px; text-align: left; }
+    .page th { background: #eee4da; }
+    .page .play { display: inline-block; background: #8f7a66; color: #f9f6f2; text-decoration: none; padding: 12px 22px; border-radius: 3px; font-weight: bold; margin: 6px 0; }
+    .page .nav { margin-bottom: 26px; font-size: 16px; }
+    .page .footer { margin: 44px 0 0; font-size: 15px; border-top: 1px solid #d8d4d0; padding-top: 18px; }
+    @media (max-width: 480px) {
+      body { margin: 30px 0; }
+      .page h1 { font-size: 30px; }
+      .page h2 { font-size: 22px; }
+      .page table { font-size: 14px; }
+      .page th, .page td { padding: 6px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <p class="nav"><a href="/">← Play Merge 2048 Hex</a></p>
+
+    <h1>How to Play Hex 2048</h1>
+    <p>Hex 2048 keeps the rule you already know — slide, merge, double — and moves it onto a honeycomb board with six directions of movement. This guide covers the board itself, every control, how scoring works, and the habits that keep a run alive long enough to reach the 2048 tile.</p>
+    <p><a class="play" href="/">Play hex 2048 now</a></p>
+
+    <h2>The board: nineteen positions, eighteen you can use</h2>
+    <p>The honeycomb is five rows of three, four, five, four and three positions. The position in the very middle is blocked — it is the dark cell you see on screen — so eighteen positions can carry a tile. That shape is what separates hex 2048 from the square version: the board is wider than it is tall, a single move can shift up to three rows at once, and the ends of neighbouring rows touch diagonally instead of sharing a flat edge.</p>
+
+    <h2>Controls: six directions, keyboard or thumb</h2>
+    <p>On a computer, four letters handle the diagonal moves and the left and right arrow keys handle the flat ones. On a phone, swipe in the direction you want the tiles to travel.</p>
+    <table>
+      <tr><th>Move</th><th>Keyboard</th><th>Mobile</th></tr>
+      <tr><td>Up-left</td><td>Q</td><td>Swipe up-left</td></tr>
+      <tr><td>Up-right</td><td>E</td><td>Swipe up-right</td></tr>
+      <tr><td>Left</td><td>←</td><td>Swipe left</td></tr>
+      <tr><td>Right</td><td>→</td><td>Swipe right</td></tr>
+      <tr><td>Down-left</td><td>Z</td><td>Swipe down-left</td></tr>
+      <tr><td>Down-right</td><td>C</td><td>Swipe down-right</td></tr>
+      <tr><td>New game</td><td>Space</td><td>Tap "Try again"</td></tr>
+    </table>
+
+    <h2>How moves, merging and scoring work</h2>
+    <p>Each move pushes every tile on the board as far as it can travel in that one direction, and nothing moves again until your next input. Tiles stop when they reach the edge of the honeycomb or bump into another tile.</p>
+    <ul>
+      <li><strong>Merging:</strong> two tiles showing the same number combine into a single tile with double the value. A tile can only merge once per move, so a row of four matching tiles folds into two pairs, not one large tile.</li>
+      <li><strong>New tiles:</strong> a fresh tile appears after every move, which is why the board fills up faster than it looks like it should.</li>
+      <li><strong>Score:</strong> every merge adds the value of the merged tile to your score. Merging two 64s adds 128.</li>
+      <li><strong>Best score:</strong> the highest score you have reached is stored in your browser, so it survives a refresh on the same device.</li>
+    </ul>
+
+    <h2>How a game ends</h2>
+    <p>The game stops when two conditions are both true: every position is filled, and no two touching tiles show the same number. One free position, or one mergeable pair anywhere on the board, is enough to keep playing. Reaching 2048 does not end the run — a "Keep going" option appears so you can carry on toward 4096 and beyond.</p>
+
+    <h2>Hex 2048 versus the classic 4×4 version</h2>
+    <p>Classic 2048 gives you sixteen squares and four directions. Hex 2048 gives you eighteen usable positions and six. The extra diagonal pair is the whole difference in feel: chains are easier to build because tiles have more ways to meet, but they are harder to protect, because a diagonal move rearranges the two rows on that side at the same time. Players coming from the square game usually lose their first few hex runs to a diagonal they did not notice was available.</p>
+
+    <h2>Five habits that keep a run alive</h2>
+    <ol>
+      <li><strong>Anchor your biggest tile in a corner and stop moving it.</strong> Pushing it back and forth wastes moves and breaks the chains around it.</li>
+      <li><strong>Clear the middle early.</strong> The blocked centre splits the board into two halves; a tile parked next to it blocks the diagonal routes that connect them.</li>
+      <li><strong>Think in pairs before you swipe.</strong> Before each move, look for the pairs you are about to create and the ones you are about to destroy.</li>
+      <li><strong>Keep the outer ring low.</strong> Small tiles on the six edges are the ones that lock the board when the middle is already crowded.</li>
+      <li><strong>Use left and right to reposition, not to chase points.</strong> The flat moves are the cheapest way to tidy a row without touching the diagonal chains.</li>
+    </ol>
+
+    <h2>Common questions</h2>
+    <h3>Is hex 2048 free to play?</h3>
+    <p>Yes. It runs in the browser with no download, no account and no signup, on both desktop and mobile.</p>
+    <h3>Does it work on a phone?</h3>
+    <p>Yes — swipe in any of the six directions. If a swipe feels unresponsive, try starting the gesture closer to the centre of the board.</p>
+    <h3>Is this the same as converting 2048 to hexadecimal?</h3>
+    <p>No. The name comes from the target tile, not from the hexadecimal number system. This is a tile-merging puzzle, not a number base converter.</p>
+    <h3>What is the highest tile you can reach?</h3>
+    <p>The board has no hard ceiling — once you clear 2048 the game keeps offering new tiles and new merges for as long as the board allows.</p>
+
+    <p class="footer"><a href="/">Play Merge 2048 Hex</a> — a hexagonal twist on the classic 2048 puzzle. Free in your browser, no signup.</p>
+  </div>
+</body>
+</html>
