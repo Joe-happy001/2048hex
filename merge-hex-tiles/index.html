@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Merge Hex Tiles – Chain Strategy for Hex 2048</title>
+  <meta name="description" content="How to merge hex tiles well: the right merge order, diagonal chains across two rows, when to hold a matching pair instead of merging, and the four mistakes that end a run early.">
+  <link rel="canonical" href="https://2048hex.com/merge-hex-tiles/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Merge Hex Tiles – Chain Strategy for Hex 2048">
+  <meta property="og:description" content="Merge order, diagonal chains and the four mistakes that end a hex 2048 run early.">
+  <meta property="og:url" content="https://2048hex.com/merge-hex-tiles/">
+  <meta property="og:site_name" content="Merge 2048 Hex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link href="/style/main.css" rel="stylesheet" type="text/css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Merge 2048 Hex", "item": "https://2048hex.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Merge Hex Tiles", "item": "https://2048hex.com/merge-hex-tiles/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Should I always merge two matching hex tiles as soon as I can?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Merging is usually right, but keeping one low matching pair untouched on an edge is often what saves a run when the board later fills up. The pair costs two cells and buys you one extra move at the worst moment." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can two hex tiles merge along a diagonal?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. On the honeycomb board the end of one row touches the end of the next row diagonally, so tiles in those positions count as neighbours and merge like any other pair." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can one tile merge twice in a single move?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Each tile can only take part in one merge per move, so four matching tiles in a line become two separate pairs rather than one larger tile." }
+      },
+      {
+        "@type": "Question",
+        "name": "How many merges does it take to build the 2048 tile?",
+        "acceptedAnswer": { "@type": "Answer", "text": "From 2s alone, 1023 merges: each step up the ladder needs twice as many base tiles, so the 2048 tile takes 1024 twos folded together." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    .page { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    .page h1 { font-size: 40px; line-height: 1.25; margin: 0 0 16px; }
+    .page h2 { font-size: 26px; margin: 36px 0 12px; }
+    .page h3 { font-size: 19px; margin: 22px 0 6px; }
+    .page p, .page li { line-height: 1.7; }
+    .page ul, .page ol { padding-left: 22px; }
+    .page table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 16px; }
+    .page th, .page td { border: 1px solid #d8d4d0; padding: 8px 10px; text-align: left; }
+    .page th { background: #eee4da; }
+    .page .play { display: inline-block; background: #8f7a66; color: #f9f6f2; text-decoration: none; padding: 12px 22px; border-radius: 3px; font-weight: bold; margin: 6px 0; }
+    .page .nav { margin-bottom: 26px; font-size: 16px; }
+    .page .footer { margin: 44px 0 0; font-size: 15px; border-top: 1px solid #d8d4d0; padding-top: 18px; }
+    @media (max-width: 480px) {
+      body { margin: 30px 0; }
+      .page h1 { font-size: 30px; }
+      .page h2 { font-size: 22px; }
+      .page table { font-size: 14px; }
+      .page th, .page td { padding: 6px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <p class="nav"><a href="/">← Play Merge 2048 Hex</a></p>
+
+    <h1>Merge Hex Tiles</h1>
+    <p>A hex board gives you more chances to merge than a square one — eighteen usable positions and six directions mean almost any tile has a partner within reach. That is exactly why runs end early: it is easy to merge constantly and still build nothing. This page is about the decisions, not the rules — which pair to fold first, how to run a chain along a diagonal, and when leaving two matching tiles alone is the stronger move.</p>
+    <p><a class="play" href="/">Play hex 2048 now</a></p>
+
+    <h2>One merge, one step up the ladder</h2>
+    <p>Two tiles with the same number become one tile worth double, and both cells are freed into one, so every merge buys you a cell back. Each tile can only merge once per move, which is why four matching tiles in a row fold into two pairs rather than one bigger tile. The full rule set, the six controls and how score is counted are on the <a href="/how-to-play/">rules and controls guide</a>; what follows is how to spend those merges.</p>
+
+    <h2>Merge order: feed one chain, don't run three</h2>
+    <p>Every board supports one main chain — the line of tiles you are deliberately growing toward your biggest number — plus room for one or two small pairs. The common failure is trying to grow three chains at once: each needs its own feeding tiles, the feeding tiles need space, and the eighteen playable cells run out long before all three are ready.</p>
+    <p>A workable order is: fold the smallest numbers first, and fold them <strong>next to</strong> the chain rather than in the furthest free corner. A 4 merged in the corner is a tile you will have to move again later; a 4 merged against your chain is one step closer to being absorbed.</p>
+
+    <h2>Chains that run on a diagonal</h2>
+    <p>On the honeycomb the end of one row touches the end of the next row diagonally, so tiles in those positions are neighbours. That gives you a second kind of chain: instead of a flat line along one row, you can stack values <em>across</em> two rows, and a single diagonal move feeds both at the same time.</p>
+    <p>Diagonal chains pay off because one move advances two rows at once. They also break fast, for the same reason — the move that feeds the chain is the move that shifts whatever is sitting beside it. If you run a diagonal chain, keep the two rows it occupies otherwise empty.</p>
+
+    <h2>When not to merge</h2>
+    <p>Leaving two matching tiles untouched on an edge is a deliberate tactic, not a mistake. The pair costs two cells and gives you one merge in reserve — and one spare merge is exactly what turns a board that looks stuck into a board with a free cell again.</p>
+    <ul>
+      <li><strong>Hold one low pair</strong> (two 2s or two 4s) somewhere on the outer edge where nothing passes through.</li>
+      <li><strong>Never hold a pair in the middle rows</strong>, where it blocks the two diagonal routes between the left and right halves of the board.</li>
+      <li><strong>Spend the reserve</strong> the moment the board gets tight; a held pair that you never use has cost you two cells for nothing.</li>
+    </ul>
+
+    <h2>Four merge mistakes that end runs</h2>
+    <ol>
+      <li><strong>Merging the big tile forward.</strong> Folding your largest tile into a bigger one moves it out of the corner it was anchored in. Anchor it and stop touching it.</li>
+      <li><strong>Merging everything in the middle.</strong> The blocked centre cell means the middle is a corridor, not a workshop. Big values built there get shifted on every diagonal move.</li>
+      <li><strong>Folding equal pairs that are far apart.</strong> Two 32s on opposite edges are two separate problems; bring them together before the board is full, not after.</li>
+      <li><strong>Chasing score with the flat moves.</strong> Left and right only touch one row. Using them to pick up a quick merge usually rearranges the row your chain depends on.</li>
+    </ol>
+
+    <h2>How many merges each tile costs</h2>
+    <p>Each step up the ladder needs twice as many base tiles as the one before, so the count climbs far faster than it feels on screen. Starting from 2s and never merging anything larger than needed:</p>
+    <table>
+      <tr><th>Tile you want</th><th>Merges needed</th><th>Base 2s consumed</th></tr>
+      <tr><td>4</td><td>1</td><td>2</td></tr>
+      <tr><td>16</td><td>7</td><td>8</td></tr>
+      <tr><td>64</td><td>31</td><td>32</td></tr>
+      <tr><td>256</td><td>127</td><td>128</td></tr>
+      <tr><td>1024</td><td>511</td><td>512</td></tr>
+      <tr><td>2048</td><td>1023</td><td>1024</td></tr>
+    </table>
+    <p>That table is the real argument for protecting a chain: by the time you are near 1024, one wasted merge costs you more than thirty correct ones earned.</p>
+
+    <h2>Common questions</h2>
+    <h3>Should I always merge two matching tiles as soon as I can?</h3>
+    <p>No. Merging is usually right, but keeping one low matching pair untouched on an edge is often what saves a run when the board later fills up. The pair costs two cells and buys you one extra move at the worst moment.</p>
+    <h3>Can two tiles merge along a diagonal?</h3>
+    <p>Yes. The end of one row touches the end of the next row diagonally, so tiles in those positions count as neighbours and merge like any other pair.</p>
+    <h3>Can one tile merge twice in a single move?</h3>
+    <p>No. Each tile takes part in one merge per move, so four matching tiles in a line become two separate pairs rather than one larger tile.</p>
+    <h3>How many merges does it take to build the 2048 tile?</h3>
+    <p>From 2s alone, 1023 — the 2048 tile is 1024 twos folded together.</p>
+
+    <p class="footer"><a href="/">Play Merge 2048 Hex</a> — a hexagonal twist on the classic 2048 puzzle. Free in your browser, no signup. Next: <a href="/how-to-play/">the rules and controls</a> and the <a href="/hexagon-2048-puzzle/">hexagon board explained</a>.</p>
+  </div>
+</body>
+</html>
